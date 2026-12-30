@@ -1,0 +1,6 @@
+ro.hardware=qcom
+ro.board.platform=msm8953
+ro.hardware.keystore=default
+ro.product.first_api_level=25
+ro.treble.enabled=false
+ro.sf.lcd_density=320
