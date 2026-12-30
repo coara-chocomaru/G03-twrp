@@ -13,17 +13,16 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, vendor/omni/config/common.mk)
 
 # Inherit from a04br3 device
-$(call inherit-product, device/sts/a04br3/device.mk)
+$(call inherit-product, device/kyocera/kyv41/device.mk)
 
-PRODUCT_DEVICE := a04br3
-PRODUCT_NAME := omni_a04br3
-PRODUCT_BRAND := benesse
-PRODUCT_MODEL := TAB-A03-BR3
-PRODUCT_MANUFACTURER := sts
+PRODUCT_DEVICE := kyv41
+PRODUCT_NAME := omni_kyv41
+PRODUCT_BRAND := kyocera
+PRODUCT_MODEL := KYV41
+PRODUCT_MANUFACTURER := kyocera
 
-PRODUCT_GMS_CLIENTID_BASE := android-sts
+PRODUCT_GMS_CLIENTID_BASE := android-kyocera
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRIVATE_BUILD_DESC="TAB-A04-BR3-user 7.0 01.06.000 01.06.000 release-keys"
-
-BUILD_FINGERPRINT := benesse/TAB-A04-BR3/TAB-A04-BR3:7.0/01.06.000/01.06.000:user/release-keys
+    PRIVATE_BUILD_DESC="KYV41_jp_kdi-user 8.1.0 3.140BE.62.a 3.140BE.62.a release-keys"
+BUILD_FINGERPRINT := KYOCERA/KYV41_jp_kdi/KYV41:8.1.0/3.140BE.62.a/3.140BE.62.a:user/release-keys
