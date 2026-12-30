@@ -1,7 +1,0 @@
-service sys_keymaster-3-0 /sbin/keymaster-launcher
-    user root
-    group root system drmrpc
-    setenv PATH /system/vendor/bin:/system/bin:/sbin
-    setenv LD_LIBRARY_PATH /system/vendor/lib64:/system/vendor/lib64/hw:/system/vendor/lib:/system/vendor/lib/hw:/system/lib64:/system/lib
-    disabled
-    seclabel u:r:recovery:s0
