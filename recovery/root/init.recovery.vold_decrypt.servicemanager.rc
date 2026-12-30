@@ -1,0 +1,5 @@
+service sys_servicemanager /system/bin/servicemanager
+    user system
+    group system
+    disabled
+    seclabel u:r:recovery:s0
