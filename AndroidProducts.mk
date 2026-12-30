@@ -6,9 +6,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/omni_a04br3.mk
+    $(LOCAL_DIR)/omni_kyv41.mk
 
 COMMON_LUNCH_CHOICES := \
-    omni_a04br3-user \
-    omni_a04br3-userdebug \
-    omni_a04br3-eng
+    omni_kyv41-user \
+    omni_kyv41-userdebug \
+    omni_kyv41-eng
