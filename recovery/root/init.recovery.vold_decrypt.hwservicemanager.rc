@@ -1,0 +1,5 @@
+service sys_hwservicemanager /system/bin/hwservicemanager
+    user system
+    group system
+    disabled
+    seclabel u:r:recovery:s0
