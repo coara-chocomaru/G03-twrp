@@ -63,7 +63,7 @@
 /modemst2_image emmc /dev/block/bootdevice/by-name/modemst2 flags=display="Modemst2 Image";backup=1
 /bfss1_image emmc /dev/block/bootdevice/by-name/bfss1 flags=display="Bfss1 Image";backup=1
 /bfss2_image emmc /dev/block/bootdevice/by-name/bfss2 flags=display="Bfss2 Image";backup=1
-/system ext4 /dev/block/bootdevice/by-name/system flags=display="System";backup=0;wipeingui;mounttodecrypt;fsflags=rw
+/system ext4 /dev/block/bootdevice/by-name/system flags=display="System";backup=0;wipeingui;mounttodecrypt;fsflags=ro
 /data ext4 /dev/block/bootdevice/by-name/userdata flags=display="Data";backup=0;wipeingui;forceencrypt=/persist/udf;fsflags=noatime,nosuid,nodev,barrier=1,noauto_da_alloc,discard,errors=panic,quota
 /cache ext4 /dev/block/bootdevice/by-name/cache flags=display="Cache";backup=0;wipeingui;fsflags=noatime,nosuid,nodev,barrier=1,noauto_da_alloc,discard,errors=panic
 /pstore ext4 /dev/block/bootdevice/by-name/sysprop flags=display="System Properties";backup=0;wipeingui;fsflags=noatime,nosuid,nodev,barrier=1,noauto_da_alloc,data=journal,errors=panic
