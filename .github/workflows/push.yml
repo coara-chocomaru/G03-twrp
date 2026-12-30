@@ -1,0 +1,40 @@
+name: Update Prebuilt Kernel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Download kernel
+        run: |
+          mkdir -p prebuilt
+          curl --fail --location --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 \
+            "https://github.com/coara-chocomaru/G03-twrp/releases/download/test/kernel" \
+            --output prebuilt/kernel
+          test -s prebuilt/kernel
+
+      - name: Commit and push kernel
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- prebuilt/kernel
+          if git diff --cached --quiet; then
+            echo "prebuilt/kernel is already up to date"
+            exit 0
+          fi
+          git commit -m "Update prebuilt kernel"
+          git push origin "HEAD:${TARGET_BRANCH}"
