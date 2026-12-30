@@ -4,3 +4,4 @@ ro.hardware.keystore=default
 ro.product.first_api_level=25
 ro.treble.enabled=false
 ro.sf.lcd_density=320
+ro.boot.bootdevice=7824900.sdhci
