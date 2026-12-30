@@ -1,8 +1,7 @@
-service ven_keymaster-3-0-qti /vendor/bin/hw/android.hardware.keymaster@3.0-service-qti
+service sys_keymaster-3-0-qti /vendor/bin/hw/android.hardware.keymaster@3.0-service-qti
     user root
-    group root
+    group root system drmrpc
     setenv PATH /vendor/bin:/system/bin
     setenv LD_LIBRARY_PATH /vendor/lib64:/system/lib64:/vendor/lib:/system/lib
     disabled
-    oneshot
-    seclabel u:r:vold:s0
+    seclabel u:r:recovery:s0

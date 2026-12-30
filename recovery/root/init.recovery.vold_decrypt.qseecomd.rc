@@ -1,0 +1,7 @@
+service sys_qseecomd /vendor/bin/qseecomd
+    user root
+    group root system drmrpc
+    setenv PATH /vendor/bin:/system/bin
+    setenv LD_LIBRARY_PATH /vendor/lib64:/system/lib64:/vendor/lib:/system/lib
+    disabled
+    seclabel u:r:recovery:s0
