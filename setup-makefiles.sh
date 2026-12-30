@@ -8,8 +8,8 @@
 
 set -e
 
-DEVICE=a04br3
-VENDOR=sts
+DEVICE=kyv41
+VENDOR=kyocera
 
 # Load extract_utils and do some sanity checks
 MY_DIR="${BASH_SOURCE%/*}"
