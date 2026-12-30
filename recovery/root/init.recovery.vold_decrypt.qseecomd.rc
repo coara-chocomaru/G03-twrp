@@ -1,4 +1,4 @@
-service sys_qseecomd /system/vendor/bin/qseecomd
+service ven_qseecomd /vendor/bin/qseecomd
     user root
     group root system drmrpc
     setenv PATH /system/bin:/sbin/
