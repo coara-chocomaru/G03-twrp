@@ -5,5 +5,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 LOCAL_PATH := device/kyocera/kyv41
+PRODUCT_SHIPPING_API_LEVEL := 25
 PRODUCT_PACKAGES += \
     qcom_decrypt
