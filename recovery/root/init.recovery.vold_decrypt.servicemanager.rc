@@ -5,4 +5,4 @@ service sys_servicemanager /system/bin/servicemanager
     setenv LD_LIBRARY_PATH /system/lib64:/system/lib
     disabled
     oneshot
-    seclabel u:r:recovery:s0
+    seclabel u:r:vold:s0
