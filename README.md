@@ -5,7 +5,7 @@ KYOCERA KYV41 向け TWRP デバイスツリーです。
 ## Features
 
 - Android 8.1.0 ベース
-- `/data` の暗号化・復号に対応
+- `/data` の復号に対応
 
 ## Data Decryption
 
