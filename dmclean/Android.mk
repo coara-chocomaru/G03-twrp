@@ -1,0 +1,12 @@
+LOCAL_PATH := $(call my-dir)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := dmclean
+LOCAL_SRC_FILES := dmclean.c
+LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_CLASS := EXECUTABLES
+LOCAL_MODULE_PATH := $(TARGET_RECOVERY_ROOT_OUT)/sbin
+LOCAL_MULTILIB := 64
+LOCAL_SHARED_LIBRARIES := libc
+LOCAL_LDFLAGS += -Wl,--dynamic-linker=/sbin/linker64
+include $(BUILD_EXECUTABLE)
