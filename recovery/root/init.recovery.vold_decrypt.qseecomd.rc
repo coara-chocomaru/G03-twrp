@@ -5,3 +5,4 @@ service sys_qseecomd /system/vendor/bin/qseecomd
     setenv LD_LIBRARY_PATH /system/vendor/lib64:/system/vendor/lib:/system/lib64:/system/lib
     disabled
     oneshot
+    seclabel u:r:vold:s0
