@@ -1,7 +1,8 @@
 service sys_keymaster-3-0 /system/vendor/bin/hw/android.hardware.keymaster@3.0-service
-    user system
-    group system drmrpc
+    user root
+    group root
     setenv PATH /system/vendor/bin:/system/bin:/sbin
     setenv LD_LIBRARY_PATH /system/vendor/lib64:/system/vendor/lib64/hw:/system/vendor/lib:/system/vendor/lib/hw:/system/lib64:/system/lib
     disabled
-    seclabel u:r:recovery:s0
+    oneshot
+    seclabel u:r:vold:s0
