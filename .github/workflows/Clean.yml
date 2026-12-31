@@ -13,28 +13,64 @@ jobs:
       - name: Delete releases in this repository
         env:
           GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
 
-          release_ids="$(gh api --paginate \
-            "repos/${REPOSITORY}/releases" \
-            --jq '.[].id')"
+          release_ids="$(gh api --paginate --jq '.[].id' \
+            "repos/${GITHUB_REPOSITORY}/releases?per_page=100")"
 
           if [[ -z "${release_ids}" ]]; then
-            echo "No releases found in ${REPOSITORY}."
+            echo "No releases found in ${GITHUB_REPOSITORY}."
             exit 0
           fi
 
-          total="$(printf '%s\n' "${release_ids}" | wc -l | tr -d ' ')"
-          echo "Found ${total} releases in ${REPOSITORY}."
+          mapfile -t release_id_array <<< "${release_ids}"
+          total="${#release_id_array[@]}"
+          deleted=0
 
-          while IFS= read -r release_id; do
+          echo "Found ${total} releases in ${GITHUB_REPOSITORY}."
+
+          for release_id in "${release_id_array[@]}"; do
             [[ -n "${release_id}" ]] || continue
-            echo "Deleting release ID: ${release_id}"
-            gh api --method DELETE \
-              "repos/${REPOSITORY}/releases/${release_id}"
-          done <<< "${release_ids}"
 
-          echo "Finished deleting all releases in ${REPOSITORY}."
+            echo "Deleting release ID: ${release_id}"
+            status_code="$(curl --silent --show-error --location \
+              --retry 5 \
+              --retry-delay 2 \
+              --output /dev/null \
+              --write-out '%{http_code}' \
+              --request DELETE \
+              --header "Accept: application/vnd.github+json" \
+              --header "Authorization: Bearer ${GH_TOKEN}" \
+              --header "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/${release_id}")"
+
+            case "${status_code}" in
+              204)
+                echo "Deleted release ID: ${release_id}"
+                deleted=$((deleted + 1))
+                ;;
+              404)
+                echo "Release ID ${release_id} was already absent."
+                ;;
+              *)
+                echo "Failed to delete release ID ${release_id} (HTTP ${status_code})." >&2
+                exit 1
+                ;;
+            esac
+          done
+
+          echo "Deleted ${deleted} releases. Verifying remaining releases..."
+
+          remaining_ids="$(gh api --paginate --jq '.[].id' \
+            "repos/${GITHUB_REPOSITORY}/releases?per_page=100")"
+
+          if [[ -n "${remaining_ids}" ]]; then
+            echo "Some releases remain in ${GITHUB_REPOSITORY}:" >&2
+            printf '%s\n' "${remaining_ids}" >&2
+            exit 1
+          fi
+
+          echo "All releases have been deleted from ${GITHUB_REPOSITORY}."
