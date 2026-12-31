@@ -1,0 +1,50 @@
+name: Clean Releases
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'delete release in this repository'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  clean-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete all releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "$CONFIRMATION" != "DELETE" ]]; then
+            echo "Confirmation failed. Type DELETE to continue."
+            exit 1
+          fi
+
+          release_ids="$(gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/releases" \
+            --jq '.[].id')"
+
+          if [[ -z "$release_ids" ]]; then
+            echo "No releases found in ${GITHUB_REPOSITORY}."
+            exit 0
+          fi
+
+          total="$(printf '%s\n' "$release_ids" | wc -l | tr -d ' ')"
+          echo "Found ${total} releases in ${GITHUB_REPOSITORY}."
+
+          while IFS= read -r release_id; do
+            [[ -n "$release_id" ]] || continue
+            echo "Deleting release ID: ${release_id}"
+            gh api --method DELETE \
+              "repos/${GITHUB_REPOSITORY}/releases/${release_id}"
+          done <<< "$release_ids"
+
+          echo "Finished deleting all listed releases."
