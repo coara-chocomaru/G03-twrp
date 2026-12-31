@@ -3,13 +3,13 @@ name: Recovery Build (Legacy)
 on:
   push:
     branches:
-      - main 
+      - keystore=msm8953 
 
 env:
   MANIFEST_URL: 'https://github.com/minimal-manifest-twrp/platform_manifest_twrp_omni'
   MANIFEST_BRANCH: 'twrp-8.1'
   DEVICE_TREE_URL: 'https://github.com/coara-chocomaru/G03-twrp'
-  DEVICE_TREE_BRANCH: 'main'
+  DEVICE_TREE_BRANCH: 'keystore=msm8953'
   DEVICE_PATH: 'device/kyocera/kyv41'
   DEVICE_NAME: 'kyv41'
   MAKEFILE_NAME: 'omni_kyv41'
