@@ -1,5 +1,9 @@
 service sys_hwservicemanager /system/bin/hwservicemanager
-    user system
-    group system
+    user root
+    group root
+    setenv PATH /system/bin
+    setenv LD_LIBRARY_PATH /system/lib64:/system/lib
+    onrestart setprop hwservicemanager.ready false
     disabled
-    seclabel u:r:recovery:s0
+    oneshot
+    seclabel u:r:vold:s0
