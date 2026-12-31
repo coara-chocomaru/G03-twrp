@@ -4,4 +4,4 @@ service sys_qseecomd /system/vendor/bin/qseecomd
     setenv PATH /system/vendor/bin:/system/bin:/sbin
     setenv LD_LIBRARY_PATH /system/vendor/lib64:/system/vendor/lib:/system/lib64:/system/lib
     disabled
-    seclabel u:r:recovery:s0
+    oneshot
